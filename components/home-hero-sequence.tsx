@@ -4,22 +4,13 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
 import { PhotoCredit } from '@/components/photo-credit';
-import { destinationPhotos, type DestinationImage } from '@/lib/travel-data';
+import type { DestinationImage } from '@/lib/travel-data';
 
-type HeroSlide = {
-  photo: DestinationImage;
-  location: string;
-};
+type HeroPhoto = Pick<DestinationImage, 'src' | 'credit' | 'license' | 'sourceUrl'>;
+type HeroSlide = { photo: HeroPhoto; location: string };
 
-const slides: HeroSlide[] = [
-  { photo: destinationPhotos['everest-region'][1], location: 'Khumbu, Everest Region' },
-  { photo: destinationPhotos.pokhara[0], location: 'Pokhara, Nepal' },
-  { photo: destinationPhotos.kathmandu[1], location: 'Kathmandu Valley' },
-  { photo: destinationPhotos.mustang[1], location: 'Mustang, Nepal' },
-  { photo: destinationPhotos['annapurna-region'][3], location: 'Annapurna Himal' },
-];
 
-export function HomeHeroSequence() {
+export function HomeHeroSequence({ slides }: { slides: HeroSlide[] }) {
   const [activeIndex, setActiveIndex] = useState(0);
   const activeIndexRef = useRef(0);
   const [outgoingIndex, setOutgoingIndex] = useState<number | null>(null);

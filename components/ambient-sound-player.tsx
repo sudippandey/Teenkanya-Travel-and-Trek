@@ -1,24 +1,10 @@
 'use client'
 
-import { useEffect, useState } from 'react'
-import { usePathname } from 'next/navigation'
 import { Play, Square, Volume2, Waves } from 'lucide-react'
 
 export function AmbientSoundPlayer() {
-  const pathname = usePathname()
-  const [isVisible, setIsVisible] = useState(false)
-
-  useEffect(() => {
-    const updateVisibility = () => setIsVisible(window.scrollY > 420)
-    updateVisibility()
-    window.addEventListener('scroll', updateVisibility, { passive: true })
-    return () => window.removeEventListener('scroll', updateVisibility)
-  }, [pathname])
-
-  if (pathname === '/contact') return null
-
   return (
-    <aside className={`ambient-sound-player${isVisible ? ' is-visible' : ''}`} aria-label="Himalayan nature soundscape" aria-hidden={!isVisible}>
+    <aside className="ambient-sound-player is-visible" aria-label="Himalayan nature soundscape">
       <div className="ambient-sound-heading">
         <span className="ambient-sound-icon"><Waves aria-hidden="true" /></span>
         <div>

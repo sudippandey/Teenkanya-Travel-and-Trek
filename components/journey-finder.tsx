@@ -42,7 +42,11 @@ function resultHref(kind: FinderKind, slug: string) {
   return `/tours/${slug}`
 }
 
-export function JourneyFinder({ packages, destinations, treks }: { packages: TravelPackage[]; destinations: BrowseItem[]; treks: BrowseItem[] }) {
+type FinderDestination = Pick<BrowseItem, 'slug' | 'title' | 'location' | 'description' | 'category' | 'href'>;
+type FinderPackage = Pick<TravelPackage, 'slug' | 'title' | 'destination' | 'duration' | 'description' | 'category'>;
+type FinderTrek = Pick<BrowseItem, 'slug' | 'title' | 'location' | 'duration' | 'description' | 'category'>;
+
+export function JourneyFinder({ packages, destinations, treks }: { packages: FinderPackage[]; destinations: FinderDestination[]; treks: FinderTrek[] }) {
   const [destination, setDestination] = useState(ANY_DESTINATION)
   const [category, setCategory] = useState(ANY_EXPERIENCE)
   const [duration, setDuration] = useState(ANY_DURATION)

@@ -10,7 +10,6 @@ function toHeroImage(trek: BrowseItem): DestinationImage {
   return {
     src: trek.image,
     alt: trek.imageAlt,
-    downloadUrl: '',
     caption: trek.title,
     credit: trek.imageCredit,
     license: trek.imageLicense,

@@ -6,7 +6,9 @@ import { ChevronLeft, ChevronRight, X } from 'lucide-react'
 import { PhotoCredit } from '@/components/photo-credit'
 import type { DestinationImage } from '@/lib/travel-data'
 
-export function TravelGallery({ images, label = 'Travel photo gallery' }: { images: DestinationImage[]; label?: string }) {
+type GalleryImage = Pick<DestinationImage, 'src' | 'alt' | 'caption' | 'credit' | 'license' | 'sourceUrl'>;
+
+export function TravelGallery({ images, label = 'Travel photo gallery' }: { images: GalleryImage[]; label?: string }) {
   const [activeIndex, setActiveIndex] = useState<number | null>(null)
   const dialogRef = useRef<HTMLDivElement>(null)
   const closeButtonRef = useRef<HTMLButtonElement>(null)

@@ -2,10 +2,10 @@
 
 import { useRef } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { ArrowUpRight, Compass, MapPin } from 'lucide-react';
-import { gsap, ScrollTrigger, useGSAP } from '@/lib/gsap';
+import { gsap, useGSAP } from '@/lib/gsap';
 import { Magnetic } from '@/components/cinematic';
-import type { CSSProperties } from 'react';
 import type { Destination, DestinationImage } from '@/lib/travel-data';
 
 export function DestinationHero({
@@ -14,7 +14,7 @@ export function DestinationHero({
   onPlan,
 }: {
   destination: Pick<Destination, 'title' | 'region' | 'slug' | 'description'>;
-  image: DestinationImage;
+  image: Pick<DestinationImage, 'src' | 'alt' | 'credit' | 'license' | 'sourceUrl'>;
   onPlan?: () => void;
 }) {
   const heroRef = useRef<HTMLElement>(null);
@@ -61,13 +61,9 @@ export function DestinationHero({
   return (
     <section ref={heroRef} className="cinematic-hero">
       <div className="hero-layer hero-layer-sky" aria-hidden="true" />
-      <div
-        ref={imageRef}
-        className="hero-layer hero-layer-image"
-        role="img"
-        aria-label={image.alt}
-        style={{ '--hero-image': `url("${image.src}")` } as CSSProperties}
-      />
+      <div ref={imageRef} className="hero-layer hero-layer-image">
+        <Image src={image.src} alt={image.alt} fill priority sizes="100vw" quality={85} />
+      </div>
       <div className="hero-layer hero-layer-haze" aria-hidden="true" />
 
       <div className="container cinematic-hero-content">

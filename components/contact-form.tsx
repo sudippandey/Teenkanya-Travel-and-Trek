@@ -5,7 +5,7 @@ import type { FormEvent } from 'react'
 import { ArrowUpRight, Check } from 'lucide-react'
 import { track } from '@vercel/analytics'
 import { getWhatsAppHref } from '@/lib/contact-links'
-import { TrackedLink } from '@/components/tracked-link'
+import Link from 'next/link'
 
 interface EnquiryResponse {
   status?: unknown
@@ -185,7 +185,7 @@ export function ContactForm() {
       <span className="eyebrow">ENQUIRY SENT</span>
       <h3>Thank you for getting in touch.</h3>
       <p>Your enquiry has been saved and the notification process has been accepted. This is not a booking confirmation. If you do not hear back, contact our team directly.</p>
-      <div className="success-actions"><TrackedLink href="tel:+9779851248173" eventName="contact_click" eventProperties={{ channel: 'phone', location: 'enquiry_success' }}>Call +977 9851248173</TrackedLink><TrackedLink href={getWhatsAppHref('Hello Teenkanya, I would like to follow up on my enquiry.')} target="_blank" rel="noreferrer" eventName="whatsapp_click" eventProperties={{ location: 'enquiry_success' }}>WhatsApp</TrackedLink><TrackedLink href="mailto:3kanya2018@gmail.com" eventName="contact_click" eventProperties={{ channel: 'email', location: 'enquiry_success' }}>Email our team</TrackedLink></div>
+      <div className="success-actions"><Link href="tel:+9779851248173" data-track-event="contact_click" data-track-properties={JSON.stringify({ channel: 'phone', location: 'enquiry_success' })}>Call +977 9851248173</Link><Link href={getWhatsAppHref('Hello Teenkanya, I would like to follow up on my enquiry.')} target="_blank" rel="noreferrer" data-track-event="whatsapp_click" data-track-properties={JSON.stringify({ location: 'enquiry_success' })}>WhatsApp</Link><Link href="mailto:3kanya2018@gmail.com" data-track-event="contact_click" data-track-properties={JSON.stringify({ channel: 'email', location: 'enquiry_success' })}>Email our team</Link></div>
       <button type="button" className="text-link" onClick={() => { setSubmitted(false); startNewEnquiry() }}>Send another enquiry</button>
     </div> : <form key={servicePrefill.key || 'default'} className="contact-form" onSubmit={handleSubmit}>
       <header className="contact-form-heading">
@@ -229,7 +229,7 @@ export function ContactForm() {
       </div>}
       <div className="form-actions">
         <button className="button button-primary" type="submit" disabled={isSubmitting}>{isSubmitting ? 'Sending…' : submissionLocked ? 'Retry submission' : 'Send Enquiry'} <ArrowUpRight aria-hidden="true" /></button>
-        <TrackedLink className="whatsapp-alternative" href={getWhatsAppHref('Hello Teenkanya, I would like to discuss my travel plans.')} target="_blank" rel="noreferrer" eventName="whatsapp_click" eventProperties={{ location: 'contact_form' }}>Or chat with us on WhatsApp</TrackedLink>
+        <Link className="whatsapp-alternative" href={getWhatsAppHref('Hello Teenkanya, I would like to discuss my travel plans.')} target="_blank" rel="noreferrer" data-track-event="whatsapp_click" data-track-properties={JSON.stringify({ location: 'contact_form' })}>Or chat with us on WhatsApp</Link>
       </div>
       <p className="form-reassurance">No commitment. Our team will contact you to discuss your plans.</p>
       <p className="form-disclaimer">Your details are only used to respond to your enquiry. <a href="/privacy">Privacy notice</a></p>
