@@ -1,3 +1,5 @@
+import { parsePhoneNumberFromString } from 'libphonenumber-js/max'
+
 export const enquiryInterests = ['tour', 'trekking', 'travel_service', 'other'] as const
 export const contactChannels = ['email', 'phone', 'whatsapp'] as const
 
@@ -57,26 +59,22 @@ function optionalText(source: Record<string, unknown>, field: string, fieldError
 }
 
 /**
- * Normalize a phone number to E.164-like international form.
- * Local Nepal mobile numbers (10 digits beginning 96, 97 or 98) are
- * accepted and prefixed with +977. Other local numbers must include
- * an international prefix so their country code is unambiguous.
+ * Validate a phone number against libphonenumber-js numbering-plan metadata.
+ * Unprefixed numbers are interpreted as Nepal national numbers; international
+ * numbers must include + or the 00 international dialing prefix.
  *
- * This is structural validation, not proof that a number is assigned
- * or reachable. Do not infer carrier from prefixes.
+ * This validates numbering-plan plausibility, not ownership or reachability.
  */
 function normalizePhone(value: string): string | null {
   const trimmed = value.trim()
   if (!trimmed || !/^[+0-9().\-\s]+$/u.test(trimmed)) return null
 
   const compact = trimmed.replace(/[().\-\s]/gu, '')
-  const international = compact.startsWith('00') ? `+${compact.slice(2)}` : compact
-  const candidate = /^9[678]\d{8}$/u.test(international)
-    ? `+977${international}`
-    : international
+  const normalizedInput = compact.startsWith('00') ? `+${compact.slice(2)}` : compact
+  const phoneNumber = parsePhoneNumberFromString(normalizedInput, 'NP', { extract: false })
 
-  if (!/^\+[1-9]\d{7,14}$/u.test(candidate)) return null
-  return candidate
+  if (!phoneNumber || !phoneNumber.isValid()) return null
+  return phoneNumber.number
 }
 
 export function validateEnquiry(input: unknown): EnquiryValidationResult {
@@ -107,7 +105,7 @@ export function validateEnquiry(input: unknown): EnquiryValidationResult {
   const rawPhone = optionalText(source, 'phone', fieldErrors)
   const phone = rawPhone ? normalizePhone(rawPhone) : null
   if (rawPhone && !phone) {
-    fieldErrors.phone = 'Enter a valid international phone number, including its country code.'
+    fieldErrors.phone = 'Enter a valid phone number with the correct country code.'
   }
   if (!email && !phone) fieldErrors.contact = 'Add a phone number or email address so our team can reply.'
 
