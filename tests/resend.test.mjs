@@ -53,6 +53,10 @@ test('Resend sends the enquiry to the configured inbox and sets the visitor as R
   assert.match(payload.subject, /trekking enquiry/iu)
   assert.match(payload.html, /Asha Rai &lt;script&gt;/u)
   assert.doesNotMatch(payload.html, /<script>/u)
+  assert.match(payload.html, /Travel interest/u)
+  assert.match(payload.html, /Source page/u)
+  assert.doesNotMatch(payload.html, /Country of residence|Preferred contact|Travel date|Dates flexible|Travellers/u)
+  assert.doesNotMatch(payload.text, /Country of residence|Preferred contact|Travel date|Dates flexible|Travellers/u)
   assert.match(payload.text, /I would like details about a trekking trip/u)
 })
 
