@@ -77,7 +77,7 @@ function createEmailContent(enquiry: EnquiryDeliverySnapshot) {
     '',
     'Customer message:',
     enquiry.message || 'No message provided.',
-  ].join('\\n')
+  ].join('\n')
 
   return { html, text }
 }
