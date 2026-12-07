@@ -1,9 +1,9 @@
 import 'server-only'
 
-import { createWeb3FormsNotifier } from './web3forms'
+import { createResendNotifier } from './resend'
 
-const sendWithWeb3Forms = createWeb3FormsNotifier({
-  accessKey: process.env.WEB3FORMS_ACCESS_KEY,
+export const sendEnquiryNotification = createResendNotifier({
+  apiKey: process.env.RESEND_API_KEY,
+  from: process.env.RESEND_FROM_EMAIL,
+  to: process.env.ENQUIRY_NOTIFICATION_TO,
 })
-
-export const sendEnquiryNotification = sendWithWeb3Forms
