@@ -42,12 +42,7 @@ function createEmailContent(enquiry: EnquiryDeliverySnapshot) {
     ['Name', enquiry.fullName],
     ['Email', enquiry.email ?? 'Not provided'],
     ['Phone', enquiry.phone ?? 'Not provided'],
-    ['Country of residence', enquiry.countryOfResidence ?? 'Not provided'],
-    ['Preferred contact', enquiry.preferredContactChannel],
     ['Travel interest', getInterestLabel(enquiry.interest)],
-    ['Travel date', enquiry.travelStartDate ?? 'Not provided'],
-    ['Dates flexible', enquiry.datesFlexible ? 'Yes' : 'No'],
-    ['Travellers', enquiry.travellerCount ? String(enquiry.travellerCount) : 'Not provided'],
     ['Source page', enquiry.sourcePage],
   ]
 
