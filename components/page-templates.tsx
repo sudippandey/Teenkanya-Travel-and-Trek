@@ -55,12 +55,28 @@ export function DestinationDetail({ destination, relatedPackages = [], relatedTr
       acceptedAnswer: { '@type': 'Answer', text: faq.answer },
     })),
   }
+  const heroDestination = {
+    title: destination.title,
+    region: destination.region,
+    slug: destination.slug,
+    description: destination.description,
+  }
+  const heroImage = {
+    src: destination.heroImage.src,
+    alt: destination.heroImage.alt,
+    credit: destination.heroImage.credit,
+    license: destination.heroImage.license,
+    sourceUrl: destination.heroImage.sourceUrl,
+  }
+  const galleryImages = destination.gallery.map(({ src, alt, caption, credit, license, sourceUrl }) => ({
+    src, alt, caption, credit, license, sourceUrl,
+  }))
 
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(destinationJsonLd).replace(/</g, '\\u003c') }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd).replace(/</g, '\\u003c') }} />
-      <DestinationHero destination={destination} image={destination.heroImage} />
+      <DestinationHero destination={heroDestination} image={heroImage} />
 
       <section className="section destination-gallery-section">
         <div className="container">
@@ -68,7 +84,7 @@ export function DestinationDetail({ destination, relatedPackages = [], relatedTr
             <div><span className="eyebrow">A closer look</span><h2>Explore <em>{destination.title}.</em></h2></div>
             <p>Photographs are location-specific and credited to their photographers. Open an image to view the caption and licence.</p>
           </div>
-          <TravelGallery images={destination.gallery} label={`${destination.title} photo gallery`} />
+          <TravelGallery images={galleryImages} label={`${destination.title} photo gallery`} />
         </div>
       </section>
 
@@ -158,11 +174,11 @@ export function DestinationDetail({ destination, relatedPackages = [], relatedTr
 }
 
 function packageHeroImage(travelPackage: TravelPackage): DestinationImage {
-  return { src: travelPackage.image, alt: travelPackage.imageAlt, downloadUrl: '', caption: travelPackage.title, credit: travelPackage.imageCredit, license: travelPackage.imageLicense, sourceUrl: travelPackage.imageSource }
+  return { src: travelPackage.image, alt: travelPackage.imageAlt, caption: travelPackage.title, credit: travelPackage.imageCredit, license: travelPackage.imageLicense, sourceUrl: travelPackage.imageSource }
 }
 
 function browseHeroImage(item: BrowseItem): DestinationImage {
-  return { src: item.image, alt: item.imageAlt, downloadUrl: '', caption: item.title, credit: item.imageCredit, license: item.imageLicense, sourceUrl: item.imageSource }
+  return { src: item.image, alt: item.imageAlt, caption: item.title, credit: item.imageCredit, license: item.imageLicense, sourceUrl: item.imageSource }
 }
 
 export function PackageDetail({ travelPackage, relatedDestinations = [], relatedTreks = [] }: { travelPackage: TravelPackage; relatedDestinations?: BrowseItem[]; relatedTreks?: BrowseItem[] }) {
@@ -218,7 +234,7 @@ export function TrekDetail({ trek }: { trek: BrowseItem }) {
 }
 
 export function ArticleDetail({ article }: { article: Article }) {
-  const image = { src: article.image, alt: article.imageAlt, downloadUrl: '', caption: article.title, credit: article.imageCredit, license: article.imageLicense, sourceUrl: article.imageSource }
+  const image = { src: article.image, alt: article.imageAlt, caption: article.title, credit: article.imageCredit, license: article.imageLicense, sourceUrl: article.imageSource }
   return (
     <>
       <PageHero eyebrow={`${article.category} · ${article.readingTime}`} title={article.title} description={article.excerpt} image={image} crumbs={[{ label: 'Travel journal', href: '/blog' }]} />

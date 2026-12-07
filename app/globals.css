@@ -1,5 +1,4 @@
 @import 'tailwindcss';
-@import 'tw-animate-css';
 @import 'shadcn/tailwind.css';
 @import 'lenis/dist/lenis.css';
 
@@ -685,9 +684,11 @@ figure { margin: 0; }
     linear-gradient(180deg, #14201b 0%, #0f1814 100%);
 }
 .hero-layer-image {
-  background-image: var(--hero-image);
-  background-size: cover;
-  background-position: center 50%;
+  overflow: hidden;
+}
+.hero-layer-image img {
+  object-fit: cover;
+  object-position: center 50%;
   filter: saturate(1.08) contrast(1.04);
 }
 .hero-layer-haze {

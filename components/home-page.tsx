@@ -1,6 +1,3 @@
-'use client';
-
-import { useRef } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowDownRight, ArrowUpRight, Compass, Heart, MapPin } from 'lucide-react';
@@ -15,9 +12,17 @@ import { DestinationGallery } from '@/components/cinematic/DestinationGallery';
 import { ScrollExperience } from '@/components/cinematic/ScrollExperience';
 import { Magnetic } from '@/components/cinematic';
 import { destinationPhotos, galleryImages } from '@/lib/travel-data';
-import { gsap, useGSAP } from '@/lib/gsap';
+import type { DestinationImage } from '@/lib/travel-data';
+import { HomeMotionEffects } from '@/components/home-motion-effects';
 import { TrackedLink } from '@/components/tracked-link';
 import type { Article, BrowseItem, TravelPackage } from '@/lib/travel-data';
+
+function createHeroSlide(photo: DestinationImage, location: string) {
+  return {
+    photo: { src: photo.src, credit: photo.credit, license: photo.license, sourceUrl: photo.sourceUrl },
+    location,
+  };
+}
 
 const approach = [
   { icon: Compass, title: 'Start with your interests', description: 'Share your preferred places, pace, travel dates and the experiences that matter most.' },
@@ -33,104 +38,31 @@ const planningPaths = [
 ] as const;
 
 export function HomePage({ destinationItems, packageItems, articles, packages, treks }: { destinationItems: BrowseItem[]; packageItems: BrowseItem[]; articles: Article[]; packages: TravelPackage[]; treks: BrowseItem[] }) {
-  const heroRef = useRef<HTMLElement>(null);
-  const homeRef = useRef<HTMLDivElement>(null);
-
-  useGSAP(() => {
-    const mm = gsap.matchMedia();
-
-    mm.add('(prefers-reduced-motion: no-preference)', () => {
-      const trigger = heroRef.current;
-      if (!trigger) return;
-
-      const q = (selector: string) => Array.from(trigger.querySelectorAll(selector));
-      const entrance = gsap.timeline({ defaults: { ease: 'power3.out' } });
-
-      entrance
-        .from(q('.hero-kicker'), { y: 18, autoAlpha: 0, duration: 0.55 })
-        .from(q('.hero h1'), { y: 34, autoAlpha: 0, duration: 0.8 }, '-=0.3')
-        .from(q('.hero-copy'), { y: 22, autoAlpha: 0, duration: 0.65 }, '-=0.4')
-        .from(q('.hero-actions'), { y: 18, autoAlpha: 0, duration: 0.6 }, '-=0.35')
-        .from(q('.hero-bottomline'), { y: 14, autoAlpha: 0, duration: 0.55 }, '-=0.3');
-
-      return () => entrance.revert();
-    });
-
-    return () => mm.revert();
-  }, { scope: heroRef });
-
-  useGSAP(() => {
-    const page = homeRef.current;
-    const hero = heroRef.current;
-    if (!page || !hero || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-    const editorialImage = page.querySelector('.editorial-image img');
-    const editorialFrame = page.querySelector('.editorial-image');
-    if (editorialImage && editorialFrame) {
-      gsap.to(editorialImage, {
-        yPercent: 7,
-        ease: 'none',
-        scrollTrigger: { trigger: editorialFrame, start: 'top bottom', end: 'bottom top', scrub: 1.2 },
-      });
-    }
-
-    const ctaImage = page.querySelector('.cta-band-image');
-    const ctaBand = page.querySelector('.cta-band');
-    if (ctaImage && ctaBand) {
-      gsap.to(ctaImage, {
-        yPercent: 8,
-        scale: 1.12,
-        ease: 'none',
-        scrollTrigger: { trigger: ctaBand, start: 'top bottom', end: 'bottom top', scrub: 1.2 },
-      });
-    }
-
-    const gallery = page.querySelector('.gallery-grid');
-    const galleryItems = gallery ? Array.from(gallery.querySelectorAll('.gallery-item')) : [];
-    if (gallery && galleryItems.length) {
-      gsap.fromTo(galleryItems, { clipPath: 'inset(0 0 10% 0)' }, {
-        clipPath: 'inset(0 0 0% 0)',
-        duration: 0.9,
-        stagger: 0.08,
-        ease: 'power3.out',
-        scrollTrigger: { trigger: gallery, start: 'top 82%', once: true },
-      });
-    }
-
-    const principleGrid = page.querySelector('.principles-grid');
-    const principles = principleGrid ? Array.from(principleGrid.querySelectorAll('.principle-item')) : [];
-    if (principleGrid && principles.length) {
-      gsap.from(principles, {
-        y: 22,
-        duration: 0.75,
-        stagger: 0.14,
-        ease: 'power3.out',
-        scrollTrigger: { trigger: principleGrid, start: 'top 82%', once: true },
-      });
-      gsap.from(principleGrid.querySelectorAll('.principle-item > svg'), {
-        scale: 0.65,
-        rotation: -12,
-        duration: 0.7,
-        stagger: 0.14,
-        ease: 'back.out(1.5)',
-        scrollTrigger: { trigger: principleGrid, start: 'top 82%', once: true },
-      });
-    }
-  }, { scope: homeRef });
-
+  const heroSlides = [
+    createHeroSlide(destinationPhotos['everest-region'][1], 'Khumbu, Everest Region'),
+    createHeroSlide(destinationPhotos.pokhara[0], 'Pokhara, Nepal'),
+    createHeroSlide(destinationPhotos.kathmandu[1], 'Kathmandu Valley'),
+    createHeroSlide(destinationPhotos.mustang[1], 'Mustang, Nepal'),
+    createHeroSlide(destinationPhotos['annapurna-region'][3], 'Annapurna Himal'),
+  ];
   const featuredDestination = destinationItems.find((item) => item.slug === 'pokhara');
   const supportingDestinations = ['kathmandu', 'mustang', 'chitwan'].flatMap((slug) => {
     const item = destinationItems.find((destination) => destination.slug === slug);
     return item ? [item] : [];
   });
   const featuredTreks = treks.slice(0, 3);
+  const finderDestinations = destinationItems.map(({ slug, title, location, description, category, href }) => ({ slug, title, location, description, category, href }));
+  const finderPackages = packages.map(({ slug, title, destination, duration, description, category }) => ({ slug, title, destination, duration, description, category }));
+  const finderTreks = treks.map(({ slug, title, location, duration, description, category }) => ({ slug, title, location, duration, description, category }));
+  const galleryItems = galleryImages.map(({ src, alt, caption, credit, license, sourceUrl }) => ({ src, alt, caption, credit, license, sourceUrl }));
 
   return (
-    <div ref={homeRef} className="home-experience">
+    <div className="home-experience">
+      <HomeMotionEffects />
       <ScrollExperience />
       <CustomCursor />
-      <section className="hero home-hero" ref={heroRef}>
-        <HomeHeroSequence />
+      <section className="hero home-hero">
+        <HomeHeroSequence slides={heroSlides} />
         <div className="hero-overlay" />
 
         <div className="container hero-inner">
@@ -150,7 +82,7 @@ export function HomePage({ destinationItems, packageItems, articles, packages, t
       </section>
 
       <section className="discovery-wrap container" id="discover" aria-label="Find a journey">
-        <JourneyFinder packages={packages} destinations={destinationItems} treks={treks} />
+        <JourneyFinder packages={finderPackages} destinations={finderDestinations} treks={finderTreks} />
       </section>
 
       <section className="section section-destinations">
@@ -255,7 +187,7 @@ export function HomePage({ destinationItems, packageItems, articles, packages, t
             <div><span className="eyebrow">Small moments, big landscapes</span><h2>Nepal, in <em>frames.</em></h2></div>
             <p>A glimpse of the places and details you might encounter along the way.</p>
           </div>
-          <TravelGallery images={galleryImages} label="Nepal travel photography" />
+          <TravelGallery images={galleryItems} label="Nepal travel photography" />
         </div>
       </section>
 

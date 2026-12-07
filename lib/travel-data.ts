@@ -1,7 +1,6 @@
 import photoRecords from '@/lib/destination-images.json'
 export type DestinationImage = {
   src: string
-  downloadUrl: string
   alt: string
   caption: string
   credit: string

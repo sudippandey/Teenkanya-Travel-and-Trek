@@ -6,12 +6,10 @@ import Link from 'next/link';
 import { ArrowUpRight, MapPin } from 'lucide-react';
 import { PhotoCredit } from '@/components/photo-credit';
 import { gsap, useGSAP } from '@/lib/gsap';
-import { destinationPhotos } from '@/lib/travel-data';
-import type { BrowseItem } from '@/lib/travel-data';
+import type { BrowseItem, DestinationImage } from '@/lib/travel-data';
 
-export function DestinationCard3D({ item, featured = false }: { item: BrowseItem; featured?: boolean }) {
+export function DestinationCard3D({ item, featured = false, backImage }: { item: BrowseItem; featured?: boolean; backImage?: Pick<DestinationImage, 'src' | 'credit' | 'license' | 'sourceUrl'> }) {
   const cardRef = useRef<HTMLElement>(null);
-  const backImage = destinationPhotos[item.slug]?.[1] ?? destinationPhotos[item.slug]?.[0];
   const tilt = featured ? 9 : 6;
 
   useGSAP(() => {

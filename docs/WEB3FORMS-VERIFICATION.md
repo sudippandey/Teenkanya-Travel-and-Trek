@@ -1,5 +1,7 @@
 # Web3Forms Verification
 
+> Historical record only. Web3Forms is not an active notification provider in the current application; enquiry notifications use Resend as documented in [RESEND-SETUP.md](./RESEND-SETUP.md). The retired Web3Forms adapter and its standalone tests have been removed.
+
 Date: 2026-10-31  
 Branch: `v1/web3forms-verification`  
 Intended PR base: `v1/enquiry-api`
