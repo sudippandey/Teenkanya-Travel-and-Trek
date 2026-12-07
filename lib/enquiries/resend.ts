@@ -33,7 +33,7 @@ function escapeHtml(value: string) {
 }
 
 function getInterestLabel(interest: string) {
-  return interest.replaceAll('_', ' ').replace(/\\b\\w/gu, (letter) => letter.toUpperCase())
+  return interest.replaceAll('_', ' ').replace(/\b\w/gu, (letter) => letter.toUpperCase())
 }
 
 function createEmailContent(enquiry: EnquiryDeliverySnapshot) {
