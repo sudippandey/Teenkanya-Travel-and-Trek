@@ -26,7 +26,7 @@ test('normalizes the simplified enquiry for storage', () => {
   assert.equal(result.value.travellerCount, null)
 })
 
-test('accepts a phone-only enquiry and normalizes a Nepal mobile to international format', () => {
+test('accepts a phone-only enquiry and normalizes a Nepal mobile to E.164', () => {
   const result = validateEnquiry({
     ...validEmailEnquiry,
     email: '',
@@ -43,12 +43,19 @@ test('accepts a phone-only enquiry and normalizes a Nepal mobile to internationa
   assert.match(result.value.message, /Everest Base Camp Trek/u)
 })
 
+test('accepts Nepal numbers with the international country code', () => {
+  const result = validateEnquiry({ ...validEmailEnquiry, phone: '+977 985 124 8173' })
+
+  assert.equal(result.success, true)
+  if (result.success) assert.equal(result.value.phone, '+9779851248173')
+})
+
 test('normalizes explicitly international numbers and 00 international prefixes', () => {
-  const international = validateEnquiry({ ...validEmailEnquiry, phone: '+1 (415) 555-2671' })
+  const international = validateEnquiry({ ...validEmailEnquiry, phone: '+1 213 373 4253' })
   const dialPrefix = validateEnquiry({ ...validEmailEnquiry, phone: '0044 20 7946 0958' })
 
   assert.equal(international.success, true)
-  if (international.success) assert.equal(international.value.phone, '+14155552671')
+  if (international.success) assert.equal(international.value.phone, '+12133734253')
 
   assert.equal(dialPrefix.success, true)
   if (dialPrefix.success) assert.equal(dialPrefix.value.phone, '+442079460958')
@@ -70,11 +77,18 @@ test('requires at least one reply method', () => {
   assert.match(result.fieldErrors.contact, /phone number or email address/u)
 })
 
-test('rejects malformed phone numbers and numbers without an international country code', () => {
-  for (const phone of ['call me maybe', '1234567', '+0123456789', '+1 23']) {
+test('rejects malformed, impossible and invalid numbering-plan phone numbers', () => {
+  for (const phone of [
+    'call me maybe',
+    '1234567',
+    '+0123456789',
+    '+1 23',
+    '+999 123 456 789',
+    '+1 111 111 1111',
+  ]) {
     const result = validateEnquiry({ ...validEmailEnquiry, phone })
     assert.equal(result.success, false, `Expected ${phone} to be rejected`)
-    if (!result.success) assert.match(result.fieldErrors.phone, /international phone number/u)
+    if (!result.success) assert.match(result.fieldErrors.phone, /valid phone number/u)
   }
 })
 
@@ -106,7 +120,7 @@ test('validates contact details, required interest and message length', () => {
   if (result.success) return
 
   assert.match(result.fieldErrors.email, /valid email/u)
-  assert.match(result.fieldErrors.phone, /valid international phone/u)
+  assert.match(result.fieldErrors.phone, /valid phone number/u)
   assert.match(result.fieldErrors.interest, /what you are planning/u)
   assert.match(result.fieldErrors.message, /under 3,000 characters/u)
 })
