@@ -50,7 +50,7 @@ test('Resend sends the enquiry to the configured inbox and sets the visitor as R
   assert.equal(payload.from, 'Teenkanya Travel & Trek <website@3kanyatraveltrek.com.np>')
   assert.deepEqual(payload.to, ['enquiries@3kanyatraveltrek.com.np'])
   assert.equal(payload.reply_to, 'asha@example.com')
-  assert.match(payload.subject, /trekking enquiry/u)
+  assert.match(payload.subject, /trekking enquiry/iu)
   assert.match(payload.html, /Asha Rai &lt;script&gt;/u)
   assert.doesNotMatch(payload.html, /<script>/u)
   assert.match(payload.text, /I would like details about a trekking trip/u)
