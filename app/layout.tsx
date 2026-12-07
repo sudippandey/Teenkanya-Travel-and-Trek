@@ -44,6 +44,10 @@ export const metadata: Metadata = {
   },
   description: 'Plan Nepal tours, treks, domestic journeys and international travel with Teenkanya, a Kathmandu-based agency serving travellers in Nepal and abroad.',
   verification: process.env.GOOGLE_SITE_VERIFICATION ? { google: process.env.GOOGLE_SITE_VERIFICATION } : undefined,
+  icons: {
+    icon: [{ url: '/teenkanya-logo.png', type: 'image/png' }],
+    apple: [{ url: '/teenkanya-logo.png', type: 'image/png' }],
+  },
   openGraph: {
     type: 'website',
     locale: 'en_US',
@@ -52,7 +56,6 @@ export const metadata: Metadata = {
     description: 'Thoughtful journeys through Nepal, from Kathmandu Valley to the high Himalaya.',
     images: [{ url: '/images/destinations/everest-region/01.jpg', width: 1200, height: 800, alt: 'Khumbu Glacier and Himalayan peaks in Sagarmatha National Park' }],
   },
-  icons: { icon: '/icon.svg', apple: '/apple-icon.png' },
 }
 
 export const viewport: Viewport = {

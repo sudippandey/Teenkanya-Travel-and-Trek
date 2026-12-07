@@ -34,7 +34,7 @@ The site helps visitors explore destinations, compare sample journeys, understan
 | UI components | Reusable React components, Lucide icons |
 | Enquiry API | Next.js Route Handler with server-side validation |
 | Data and persistence | Typed catalogue data; Supabase for enquiry persistence |
-| Email notification | Web3Forms |
+| Email notification | Resend |
 | Quality checks | pnpm, TypeScript, Node.js tests, GitHub Actions |
 
 ## Run locally
@@ -69,7 +69,9 @@ The public pages can run locally without connecting the enquiry providers. To te
 | `SUPABASE_URL` | Supabase project URL |
 | `SUPABASE_SECRET_KEY` | Preferred server-only Supabase credential |
 | `SUPABASE_SERVICE_ROLE_KEY` | Legacy server-only fallback |
-| `WEB3FORMS_ACCESS_KEY` | Access key for enquiry email notifications |
+| `RESEND_API_KEY` | Server-only Resend API key |
+| `RESEND_FROM_EMAIL` | Verified sender, e.g. Teenkanya Travel & Trek <website@3kanyatraveltrek.com.np> |
+| `ENQUIRY_NOTIFICATION_TO` | Team inbox address that receives website enquiries |
 
 Configure one Supabase credential. Never commit `.env.local`, expose server credentials through `NEXT_PUBLIC_*` variables, or include secrets in issues or pull requests.
 
@@ -118,11 +120,11 @@ tests/                Automated regression tests
 
 ## Enquiry flow
 
-The contact form sends a request to `POST /api/enquiries`. The server validates the request, applies abuse protections, stores the enquiry through the Supabase integration and sends an email notification through Web3Forms.
+The contact form sends a request to `POST /api/enquiries`. The server validates the request, applies abuse protections, stores the enquiry through the Supabase integration and sends an email notification through Resend.
 
-The browser does not choose the notification recipient. That recipient is configured against the provider access key. The form distinguishes a confirmed submission from a saved enquiry whose notification needs to be retried.
+The browser does not choose the notification recipient. The recipient is configured with the server-only `ENQUIRY_NOTIFICATION_TO` environment variable. The form distinguishes a confirmed submission from a saved enquiry whose notification needs to be retried.
 
-For provider setup and verification details, see [the Web3Forms verification notes](docs/WEB3FORMS-VERIFICATION.md).
+Resend sends the notification from the verified domain to the configured team inbox. The visitor's email address is used as Reply-To when supplied. All Resend credentials and recipient settings are server-only environment variables.
 
 ## Content accuracy
 
@@ -141,6 +143,6 @@ This repository contains the public website, travel catalogue and enquiry workfl
 ## Project notes
 
 - [Architecture overview](docs/V1-ARCHITECTURE.md)
-- [Web3Forms verification](docs/WEB3FORMS-VERIFICATION.md)
+- [Resend setup](docs/RESEND-SETUP.md)
 - [Contribution guide](CONTRIBUTING.md)
 - [Open issues](https://github.com/sudippandey/Teenkanya-Travel-and-Trek/issues)
