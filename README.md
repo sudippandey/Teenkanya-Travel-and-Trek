@@ -120,7 +120,7 @@ tests/                Automated regression tests
 
 The contact form sends a request to `POST /api/enquiries`. The server validates the request, applies abuse protections, stores the enquiry through the Supabase integration and sends an email notification through Resend.
 
-The browser does not choose the notification recipient. That recipient is configured against the provider access key. The form distinguishes a confirmed submission from a saved enquiry whose notification needs to be retried.
+The browser does not choose the notification recipient. The recipient is configured with the server-only `ENQUIRY_NOTIFICATION_TO` environment variable. The form distinguishes a confirmed submission from a saved enquiry whose notification needs to be retried.
 
 Resend sends the notification from the verified domain to the configured team inbox. The visitor's email address is used as Reply-To when supplied. All Resend credentials and recipient settings are server-only environment variables.
 
@@ -141,6 +141,6 @@ This repository contains the public website, travel catalogue and enquiry workfl
 ## Project notes
 
 - [Architecture overview](docs/V1-ARCHITECTURE.md)
-- [Web3Forms verification](docs/WEB3FORMS-VERIFICATION.md)
+- [Architecture overview](docs/V1-ARCHITECTURE.md)
 - [Contribution guide](CONTRIBUTING.md)
 - [Open issues](https://github.com/sudippandey/Teenkanya-Travel-and-Trek/issues)
