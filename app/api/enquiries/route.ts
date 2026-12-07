@@ -134,7 +134,7 @@ export async function POST(request: Request) {
         error: 'notification_failed',
         saved: true,
         reference: outcome.reference,
-        message: 'Your enquiry is saved, but Web3Forms did not confirm the email submission. Please retry, or contact our team with the saved reference.',
+        message: 'Your enquiry is saved, but Resend did not confirm the email submission. Please retry, or contact our team with the saved reference.',
       }, 502)
     }
 
