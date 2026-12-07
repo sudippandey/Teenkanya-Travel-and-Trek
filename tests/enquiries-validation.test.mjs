@@ -38,7 +38,7 @@ test('accepts a phone-only enquiry and retains tour context in the optional mess
   if (!result.success) return
 
   assert.equal(result.value.email, null)
-  assert.equal(result.value.phone, '+977 9851248173')
+  assert.equal(result.value.phone, '+9779851248173')
   assert.equal(result.value.preferredContactChannel, 'phone')
   assert.match(result.value.message, /Everest Base Camp Trek/u)
 })
@@ -75,4 +75,52 @@ test('validates contact details, required interest and message length', () => {
   assert.match(result.fieldErrors.phone, /valid phone/u)
   assert.match(result.fieldErrors.interest, /what you are planning/u)
   assert.match(result.fieldErrors.message, /under 3,000 characters/u)
+})
+
+
+test('normalizes an unprefixed Nepali mobile number to E.164', () => {
+  const result = validateEnquiry({
+    ...validEmailEnquiry,
+    phone: '985 124 8173',
+  })
+
+  assert.equal(result.success, true)
+  if (!result.success) return
+  assert.equal(result.value.phone, '+9779851248173')
+})
+
+test('rejects phone numbers containing letters or malformed Nepali lengths', () => {
+  for (const phone of ['98512481abc', '12345', '1234567890']) {
+    const result = validateEnquiry({ ...validEmailEnquiry, phone })
+    assert.equal(result.success, false, `Expected ${phone} to be rejected`)
+    if (!result.success) assert.ok(result.fieldErrors.phone)
+  }
+})
+
+test('accepts structurally valid international E.164 numbers', () => {
+  const result = validateEnquiry({
+    ...validEmailEnquiry,
+    phone: '+1 (415) 890-1234',
+  })
+
+  assert.equal(result.success, true)
+  if (!result.success) return
+  assert.equal(result.value.phone, '+14158901234')
+})
+
+test('accepts Unicode names and rejects obvious placeholders', () => {
+  const unicodeName = validateEnquiry({ ...validEmailEnquiry, fullName: 'José O’Connor' })
+  assert.equal(unicodeName.success, true)
+
+  const placeholder = validateEnquiry({ ...validEmailEnquiry, fullName: 'Test User' })
+  assert.equal(placeholder.success, false)
+  if (!placeholder.success) assert.ok(placeholder.fieldErrors.fullName)
+})
+
+test('rejects names containing digits, emoji or markup characters', () => {
+  for (const fullName of ['Asha123', 'Asha 😊', '<b>Asha</b>']) {
+    const result = validateEnquiry({ ...validEmailEnquiry, fullName })
+    assert.equal(result.success, false)
+    if (!result.success) assert.ok(result.fieldErrors.fullName)
+  }
 })
