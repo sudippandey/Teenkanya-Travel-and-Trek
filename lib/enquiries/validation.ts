@@ -24,7 +24,11 @@ export type EnquiryValidationResult =
 
 const uuidPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/u
-const phonePattern = /^[+0-9().\-\s]+$/u
+const namePattern = /^[\p{L}\p{M}][\p{L}\p{M}\p{Zs}'’.-]*$/u
+const placeholderNames = new Set([
+  'admin', 'administrator', 'anonymous', 'guest', 'na', 'n a', 'n/a',
+  'name', 'none', 'null', 'test', 'test user', 'unknown', 'undefined',
+])
 
 function normalizeSingleLine(value: string) {
   return value
@@ -52,6 +56,29 @@ function optionalText(source: Record<string, unknown>, field: string, fieldError
   return normalizeSingleLine(value) || null
 }
 
+/**
+ * Normalize a phone number to E.164-like international form.
+ * Local Nepal mobile numbers (10 digits beginning 96, 97 or 98) are
+ * accepted and prefixed with +977. Other local numbers must include
+ * an international prefix so their country code is unambiguous.
+ *
+ * This is structural validation, not proof that a number is assigned
+ * or reachable. Do not infer carrier from prefixes.
+ */
+function normalizePhone(value: string): string | null {
+  const trimmed = value.trim()
+  if (!trimmed || !/^[+0-9().\-\s]+$/u.test(trimmed)) return null
+
+  const compact = trimmed.replace(/[().\-\s]/gu, '')
+  const international = compact.startsWith('00') ? `+${compact.slice(2)}` : compact
+  const candidate = /^9[678]\d{8}$/u.test(international)
+    ? `+977${international}`
+    : international
+
+  if (!/^\+[1-9]\d{7,14}$/u.test(candidate)) return null
+  return candidate
+}
+
 export function validateEnquiry(input: unknown): EnquiryValidationResult {
   const fieldErrors: Record<string, string> = {}
   const source = typeof input === 'object' && input !== null ? (input as Record<string, unknown>) : {}
@@ -60,8 +87,15 @@ export function validateEnquiry(input: unknown): EnquiryValidationResult {
   if (!uuidPattern.test(submissionId)) fieldErrors.submissionId = 'Refresh the form and try again.'
 
   const fullName = typeof source.fullName === 'string' ? normalizeSingleLine(source.fullName) : ''
-  if (fullName.length < 2 || fullName.length > 120) {
-    fieldErrors.fullName = 'Enter your name using 2 to 120 characters.'
+  const normalizedNameKey = fullName.toLocaleLowerCase()
+  if (
+    fullName.length < 2 ||
+    fullName.length > 120 ||
+    !namePattern.test(fullName) ||
+    !/\p{L}/u.test(fullName) ||
+    placeholderNames.has(normalizedNameKey)
+  ) {
+    fieldErrors.fullName = 'Enter your real name using 2 to 120 characters.'
   }
 
   const emailValue = optionalText(source, 'email', fieldErrors)
@@ -70,12 +104,10 @@ export function validateEnquiry(input: unknown): EnquiryValidationResult {
     fieldErrors.email = 'Enter a valid email address.'
   }
 
-  const phone = optionalText(source, 'phone', fieldErrors)
-  if (phone) {
-    const digitCount = phone.replace(/\D/gu, '').length
-    if (!phonePattern.test(phone) || digitCount < 7 || digitCount > 15 || phone.length > 30) {
-      fieldErrors.phone = 'Enter a valid phone number.'
-    }
+  const rawPhone = optionalText(source, 'phone', fieldErrors)
+  const phone = rawPhone ? normalizePhone(rawPhone) : null
+  if (rawPhone && !phone) {
+    fieldErrors.phone = 'Enter a valid international phone number, including its country code.'
   }
   if (!email && !phone) fieldErrors.contact = 'Add a phone number or email address so our team can reply.'
 
