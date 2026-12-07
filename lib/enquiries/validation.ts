@@ -71,7 +71,10 @@ function normalizePhone(value: string): string | null {
 
   const compact = trimmed.replace(/[().\-\s]/gu, '')
   const normalizedInput = compact.startsWith('00') ? `+${compact.slice(2)}` : compact
-  const phoneNumber = parsePhoneNumberFromString(normalizedInput, 'NP', { extract: false })
+  const phoneNumber = parsePhoneNumberFromString(normalizedInput, {
+    defaultCountry: 'NP',
+    extract: false,
+  })
 
   if (!phoneNumber || !phoneNumber.isValid()) return null
   return phoneNumber.number
