@@ -35,7 +35,6 @@ export function ContactForm() {
   const [submissionLocked, setSubmissionLocked] = useState(false)
   const [error, setError] = useState('')
   const [failureReference, setFailureReference] = useState('')
-  const [successReference, setSuccessReference] = useState('')
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({})
   const [servicePrefill, setServicePrefill] = useState({
     key: '',
@@ -133,7 +132,6 @@ export function ContactForm() {
         setSubmitted(true)
         setSubmissionLocked(false)
         setFailureReference('')
-        setSuccessReference(result.reference)
         submissionId.current = null
         form.reset()
         return
@@ -187,7 +185,6 @@ export function ContactForm() {
       <span className="eyebrow">ENQUIRY SENT</span>
       <h3>Thank you for getting in touch.</h3>
       <p>Your enquiry has been saved and the notification process has been accepted. This is not a booking confirmation. If you do not hear back, contact our team directly.</p>
-      {successReference && <p className="success-reference">Reference: <strong>{successReference}</strong></p>}
       <div className="success-actions"><TrackedLink href="tel:+9779851248173" eventName="contact_click" eventProperties={{ channel: 'phone', location: 'enquiry_success' }}>Call +977 9851248173</TrackedLink><TrackedLink href={getWhatsAppHref('Hello Teenkanya, I would like to follow up on my enquiry.')} target="_blank" rel="noreferrer" eventName="whatsapp_click" eventProperties={{ location: 'enquiry_success' }}>WhatsApp</TrackedLink><TrackedLink href="mailto:3kanya2018@gmail.com" eventName="contact_click" eventProperties={{ channel: 'email', location: 'enquiry_success' }}>Email our team</TrackedLink></div>
       <button type="button" className="text-link" onClick={() => { setSubmitted(false); startNewEnquiry() }}>Send another enquiry</button>
     </div> : <form key={servicePrefill.key || 'default'} className="contact-form" onSubmit={handleSubmit}>
