@@ -69,7 +69,9 @@ The public pages can run locally without connecting the enquiry providers. To te
 | `SUPABASE_URL` | Supabase project URL |
 | `SUPABASE_SECRET_KEY` | Preferred server-only Supabase credential |
 | `SUPABASE_SERVICE_ROLE_KEY` | Legacy server-only fallback |
-| `RESEND_API_KEY` | Server-only Resend API key |\n| `RESEND_FROM_EMAIL` | Verified sender, e.g. Teenkanya Travel & Trek <website@3kanyatraveltrek.com.np> |\n| `ENQUIRY_NOTIFICATION_TO` | Resend Inbox address that receives website enquiries |
+| `RESEND_API_KEY` | Server-only Resend API key |
+| `RESEND_FROM_EMAIL` | Verified sender, e.g. Teenkanya Travel & Trek <website@3kanyatravel.com.np> |
+| `ENQUIRY_NOTIFICATION_TO` | Team inbox address that receives website enquiries |
 
 Configure one Supabase credential. Never commit `.env.local`, expose server credentials through `NEXT_PUBLIC_*` variables, or include secrets in issues or pull requests.
 
@@ -141,6 +143,6 @@ This repository contains the public website, travel catalogue and enquiry workfl
 ## Project notes
 
 - [Architecture overview](docs/V1-ARCHITECTURE.md)
-- [Architecture overview](docs/V1-ARCHITECTURE.md)
+- [Resend setup](docs/RESEND-SETUP.md)
 - [Contribution guide](CONTRIBUTING.md)
 - [Open issues](https://github.com/sudippandey/Teenkanya-Travel-and-Trek/issues)
