@@ -29,7 +29,7 @@ export default function PrivacyPage() {
         <p>We do not sell enquiry details or use them to create advertising profiles. If an itinerary involves a partner operator, we will identify the relevant operator and information sharing before you commit to that trip.</p>
 
         <h2>Retention and service providers</h2>
-        <p><strong>Retention period: [Business owner to confirm and publish the enquiry retention schedule.]</strong> Supabase, Vercel and Web3Forms may process information in locations outside Nepal. The business owner should confirm applicable data-location, transfer and local-consent requirements before launch. Service-provider privacy terms also apply to their processing.</p>
+        <p><strong>Retention period: [Business owner to confirm and publish the enquiry retention schedule.]</strong> Supabase, Vercel and Resend may process information in locations outside Nepal. The business owner should confirm applicable data-location, transfer and local-consent requirements before launch. Service-provider privacy terms also apply to their processing.</p>
 
         <h2>Your choices and requests</h2>
         <p>You can ask us to access, correct or delete enquiry information by contacting us. We will handle requests subject to applicable legal and record-keeping requirements. The website does not ask for payment or account information.</p>
