@@ -70,7 +70,7 @@ The public pages can run locally without connecting the enquiry providers. To te
 | `SUPABASE_SECRET_KEY` | Preferred server-only Supabase credential |
 | `SUPABASE_SERVICE_ROLE_KEY` | Legacy server-only fallback |
 | `RESEND_API_KEY` | Server-only Resend API key |
-| `RESEND_FROM_EMAIL` | Verified sender, e.g. Teenkanya Travel & Trek <website@3kanyatravel.com.np> |
+| `RESEND_FROM_EMAIL` | Verified sender, e.g. Teenkanya Travel & Trek <website@3kanyatraveltrek.com.np> |
 | `ENQUIRY_NOTIFICATION_TO` | Team inbox address that receives website enquiries |
 
 Configure one Supabase credential. Never commit `.env.local`, expose server credentials through `NEXT_PUBLIC_*` variables, or include secrets in issues or pull requests.
