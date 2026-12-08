@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { ArrowLeft, ArrowUpRight } from 'lucide-react'
+import { ArrowLeft } from 'lucide-react'
 
 export default function NotFound() {
   return (
@@ -10,7 +10,7 @@ export default function NotFound() {
         <p>The page may have moved or the link may be out of date. Find your way back to the journeys and places we can help you plan.</p>
         <div className="not-found-actions">
           <Link className="button button-dark" href="/"><ArrowLeft aria-hidden="true" /> Back to home</Link>
-          <Link className="text-link" href="/contact">Ask us for help <ArrowUpRight aria-hidden="true" /></Link>
+          <Link className="text-link" href="/contact">Ask us for help</Link>
         </div>
       </div>
     </section>
